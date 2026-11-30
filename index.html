@@ -905,6 +905,26 @@ body.alert .top-status{color:var(--red)} body.alert .led{background:var(--red);b
    ► Se uma URL falhar, um holograma procedural é gerado
 ============================================================ */
 const IMG={
+  dtm:{
+    url:'',
+    local:'paciente-dtm.png',
+    cap:'CONTINUIDADE DO TRATAMENTO — DTM',
+    hue:168
+  },
+
+  paf:{
+    url:'',
+    local:'paciente-paf.png',
+    cap:'AVALIAÇÃO DO PACIENTE — PAF',
+    hue:195
+  },
+
+  placas:{
+    url:'',
+    local:'placas-paciente.png',
+    cap:'PLACAS DE OSTEO SÍNTESE',
+    hue:185
+  },
  dental:     {url:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=70',local:null,cap:'ATENDIMENTO ODONTOLÓGICO',hue:168},
  doutora:    {url:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=70',local:null,cap:'PROFISSIONAL DE SAÚDE',hue:190},
  lab:        {url:'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=900&q=70',local:null,cap:'LABORATÓRIO / ANÁLISE',hue:200},
@@ -949,14 +969,14 @@ const CASES=[
   {l:'REGISTRO',t:'pergunta de investigação registrada, à maneira de Cassandra'},{l:'RUMO',t:'tema a amadurecer ao longo da formação'}]},
  {num:'04',code:'REG-004',name:'Trauma Incisivos',title:'Trauma em Incisivos',sub:'Vigilância que resgatou um sorriso',origin:'SANTA CASA',stage:'ETAPA 1',risk:'MÉDIO',rl:2,status:'RECUPERAÇÃO EXCELENTE',img:'consultorio',points:[
   {l:'EVENTO',t:'queda, mobilidade e necrose pulpar'},{l:'VIGILÂNCIA',t:'acompanhamento que resgatou um sorriso com recuperação excelente'}]},
- {num:'05',code:'REG-005',name:'Osteossíntese',title:'Osteossíntese Bucomaxilofacial',sub:'Homem de 58 anos: da fratura à osteossíntese',origin:'SANTA CASA · BLOCO CIRÚRGICO',stage:'ETAPA 1',risk:'ALTO',rl:3,status:'PROCEDIMENTO CONCLUÍDO',img:'cirurgia',points:[
+ {num:'05',code:'REG-005',name:'Osteossíntese',title:'Osteossíntese Bucomaxilofacial',sub:'Homem de 58 anos: da fratura à osteossíntese',origin:'SANTA CASA · BLOCO CIRÚRGICO',stage:'ETAPA 1',risk:'ALTO',rl:3,status:'PROCEDIMENTO CONCLUÍDO',img:'placas',points:[
   {l:'ACIDENTE',t:'atropelamento por caminhão em marcha à ré atingiu-o em sua motocicleta'},{l:'LESÕES',t:'fratura mandibular, avulsões dentárias e comprometimento condilar e maxilar'},{l:'CIRURGIA',t:'presenciamos a instalação das placas — a união das partes que a violência apartou'},{l:'PILARES',t:'planejamento criterioso, materiais de osteossíntese, atuação conjunta e precisão bucomaxilofacial'}],
   quote:'Uma experiência deveras aprazível — da possibilidade anunciada à materialização no centro cirúrgico.'},
  {num:'06',code:'REG-006',name:'Estomatite Aftosa',title:'Estomatite Aftosa',sub:'O corpo em dossiê — caso 1',origin:'SANTA CASA',stage:'ETAPA 2',risk:'BAIXO',rl:1,status:'CONDUTA: CLOREXIDINA',img:'luvas',points:[
   {l:'QUADRO',t:'tormento que chegava a comprometer a capacidade de fala'},{l:'HISTÓRIA',t:'paciente relata ampla gama de moléstias — ele próprio acometido por esclerose múltipla'},{l:'AVALIAÇÃO',t:'candidíase oral e má oclusão'},{l:'CONDUTA',t:'solução de clorexidina para bochechos'}]},
- {num:'07',code:'REG-007',name:'Ferimento PAF',title:'Ferimento por PAF',sub:'Projétil de arma de fogo — caso 2',origin:'SANTA CASA',stage:'ETAPA 2',risk:'CRÍTICO',rl:4,status:'APTO PARA EXODONTIA',alert:true,nosig:'REGISTRO VISUAL SELADO — NÍVEL DE ACESSO INSUFICIENTE',points:[
+ {num:'07',code:'REG-007',name:'Ferimento PAF',title:'Ferimento por PAF',sub:'Projétil de arma de fogo — caso 2',origin:'SANTA CASA',stage:'ETAPA 2',risk:'CRÍTICO',rl:4,status:'APTO PARA EXODONTIA',alert:true, img:'paf',points:[
   {l:'APRESENTAÇÃO',t:'Imã apresenta os exames de paciente paralisado por projétil de arma de fogo — paga por tentativa frustrada de roubo (Código Penal, art. 157)'},{l:'EXAMES',t:'condições gerais satisfatórias dentro das possibilidades clínicas'},{l:'VEREDICTO',t:'apto ao procedimento cirúrgico de exodontia'}]},
- {num:'08',code:'REG-008',name:'Caso DTM',title:'Caso DTM — Do Diagnóstico à Alta',sub:'O caso cruzado entre os relatórios',origin:'SANTA CASA → CEO',stage:'ETAPAS 1 & 2',risk:'BAIXO',rl:1,status:'ALTA CONCEDIDA',img:'cirurgiao',points:[
+ {num:'08',code:'REG-008',name:'Caso DTM',title:'Caso DTM — Do Diagnóstico à Alta',sub:'O caso cruzado entre os relatórios',origin:'SANTA CASA → CEO',stage:'ETAPAS 1 & 2',risk:'BAIXO',rl:1,status:'ALTA CONCEDIDA',img:'dtm',points:[
   {l:'01 · DIAGNÓSTICO',t:'DTM identificada na jovem de 13 anos, na primeira etapa'},{l:'02 · INTERVENÇÃO',t:'encaminhamento para infiltração e lavagem articular'},{l:'03 · ÊXITO',t:'a intervenção havia logrado êxito'},{l:'04 · ALTA',t:'acompanhamos o fausto desfecho de mais um caso'}],
   quote:'A quem me referi no relatório anterior — agora, o fausto desfecho. Esperamos, naturalmente, que assim prossiga.'},
  {num:'09',code:'REG-009',name:'Anquiloglossia',title:'Anquiloglossia — Língua Presa',sub:'Infante de aproximadamente dois meses',origin:'CEO',stage:'ETAPA 2',risk:'MÉDIO',rl:2,status:'FRENECTOMIA INDICADA',img:'medico',points:[
