@@ -170,15 +170,48 @@ body.alert .top-status{color:var(--red)} body.alert .led{background:var(--red);b
 #linesSvg line.sel{stroke:var(--amber);stroke-width:2;filter:drop-shadow(0 0 5px rgba(255,180,84,.8))}
 #linesSvg.flash line{stroke:rgba(159,240,220,.95);filter:drop-shadow(0 0 6px rgba(45,212,178,.9))}
 #cdot{fill:var(--amber);filter:drop-shadow(0 0 6px var(--amber))}
-.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:122px;height:122px;border-radius:50%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;z-index:5;
-  background:radial-gradient(circle at 50% 35%,rgba(45,212,178,.15),rgba(4,9,13,.95) 75%);border:1px solid var(--line);
-  opacity:.3;transition:opacity .9s,box-shadow .9s}
-.core.on{opacity:1;box-shadow:0 0 44px rgba(45,212,178,.4),inset 0 0 26px rgba(45,212,178,.2);animation:coreIn 1s ease}
-@keyframes coreIn{0%{transform:translate(-50%,-50%) scale(.65)}55%{transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1)}}
+.core{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  transform-origin:center center;
+  will-change:transform;
+  width:122px;
+  height:122px;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  pointer-events:none;
+  z-index:5;
+  background:radial-gradient(circle at 50% 35%,rgba(45,212,178,.15),rgba(4,9,13,.95) 75%);
+  border:1px solid var(--line);
+  opacity:.3;
+  transition:opacity .9s,box-shadow .9s
+}
+.core.on{
+  opacity:1;
+  box-shadow:0 0 44px rgba(45,212,178,.4),inset 0 0 26px rgba(45,212,178,.2);
+  animation:coreIn 1s ease
+}
+@keyframes coreIn{
+  0%{transform:translate(-50%,-50%) scale(.65)}
+  55%{transform:translate(-50%,-50%) scale(1.1)}
+  100%{transform:translate(-50%,-50%) scale(1)}
+}
 .core .cc{font-size:8.5px;color:var(--dim);letter-spacing:2px}
 .core .cn{font-family:var(--disp);font-size:12px;color:var(--tealsoft);letter-spacing:1px}
-.core svg{width:32px;height:32px;stroke:var(--teal);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 6px rgba(45,212,178,.8))}
+.core svg{
+  width:32px;
+  height:32px;
+  stroke:var(--teal);
+  fill:none;
+  stroke-width:1.6;
+  filter:drop-shadow(0 0 6px rgba(45,212,178,.8))
+}
 #nodes{position:absolute;inset:0;transform-style:preserve-3d}
 .node{position:absolute;left:0;top:0;width:96px;cursor:pointer;will-change:transform,filter,opacity}
 .nframe{position:relative;border:1px solid var(--line);background:#02090c;overflow:hidden;
@@ -1172,11 +1205,41 @@ function buildConstellation(){
 function setPhase(txt,cls){ phaseTag.textContent=txt; phaseTag.className='phase mono'+(cls?' '+cls:''); }
 function firePulse(){
   SFX.pulse();
-  for(let k=0;k<3;k++){ const r=document.createElement('div'); r.className='pulseRing';
-    r.style.animationDelay=(k*.22)+'s'; document.body.appendChild(r); setTimeout(()=>r.remove(),2100+k*220); }
-  const b=document.createElement('div'); b.className='pulseBeam'; document.body.appendChild(b); setTimeout(()=>b.remove(),1300);
-  const f=document.createElement('div'); f.id='screenFlash'; document.body.appendChild(f); setTimeout(()=>f.remove(),1000);
-  linesSvg.classList.add('flash'); setTimeout(()=>linesSvg.classList.remove('flash'),900);
+
+  // Usa o centro real do núcleo da constelação
+  const rect = core.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  for(let k = 0; k < 3; k++){
+    const ring = document.createElement('div');
+    ring.className = 'pulseRing';
+    ring.style.left = `${centerX}px`;
+    ring.style.top = `${centerY}px`;
+    ring.style.margin = '-20px 0 0 -20px';
+    ring.style.animationDelay = `${k * .2}s`;
+
+    document.body.appendChild(ring);
+    setTimeout(() => ring.remove(), 2100 + k * 220);
+  }
+
+  const beam = document.createElement('div');
+  beam.className = 'pulseBeam';
+  document.body.appendChild(beam);
+
+  setTimeout(() => beam.remove(), 1300);
+
+  const flash = document.createElement('div');
+  flash.id = 'screenFlash';
+  flash.style.background =
+    `radial-gradient(circle at ${centerX}px ${centerY}px,
+     rgba(45,212,178,.28), transparent 62%)`;
+
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 1000);
+
+  linesSvg.classList.add('flash');
+  setTimeout(() => linesSvg.classList.remove('flash'), 900);
 }
 async function runFormation(){
   if(forming) return; forming=true; ready=false;
